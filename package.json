@@ -1,0 +1,11 @@
+{
+  "name": "citrine-workspace",
+  "private": true,
+  "packageManager": "pnpm@12.26.0",
+  "scripts": {
+    "dev": "pnpm --filter @citrine/desktop dev",
+    "build": "pnpm --filter @citrine/desktop build",
+    "preview": "pnpm --filter @citrine/desktop preview",
+    "tauri": "pnpm --filter @citrine/desktop tauri"
+  }
+}
