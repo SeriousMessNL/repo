@@ -2,6 +2,14 @@
 
 A Tauri 2 desktop app with React, TypeScript, Vite, and a Rust backend.
 
+The Go server lives in `apps/server` as an independent module. See its [README](apps/server/README.md) for run and build commands. Its HTTP contract is in `api/openapi.yaml`.
+
+To start the server from the repository root (requires Go 1.22 or newer):
+
+```powershell
+go -C apps/server run ./cmd/citrine-server
+```
+
 ## Development
 
 Run these commands from the repository root.

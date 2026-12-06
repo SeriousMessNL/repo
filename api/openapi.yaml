@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: Citrine Server API
+  version: 0.1.0
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Check whether the HTTP server is running
+      responses:
+        '200':
+          description: The server is running
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    enum: [ok]
