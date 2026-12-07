@@ -8,7 +8,7 @@ type Config struct {
 }
 
 func Load() Config {
-	addr := os.Getenv("CITRINE_HTTP_ADDR")
+	addr := os.Getenv("INDIGO_HTTP_ADDR")
 	if addr == "" {
 		addr = "127.0.0.1:8080"
 	}

@@ -1,0 +1,64 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional tag name to publish a GitHub Release (e.g. v1.0.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      # The project targets v145 (Visual Studio 2026 build tools). A hosted
+      # windows-latest image ships VS 2022, so this needs a runner image that
+      # includes the v145 toolset.
+      - name: Build Release|x64
+        run: msbuild Module/Orion.sln /p:Configuration=Release /p:Platform=x64 /m /nologo /v:minimal
+
+      - name: Verify build output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "Module/x64/Release/Module.dll")) {
+            throw "Missing Module/x64/Release/Module.dll"
+          }
+          Get-ChildItem "Module/x64/Release" | Select-Object Name, Length
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Module-Release-x64
+          path: |
+            Module/x64/Release/Module.dll
+            Module/x64/Release/decompiler.exe
+            Module/x64/Release/Tovek-LICENSE.txt
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
+          name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || inputs.release_tag }}
+          generate_release_notes: true
+          files: |
+            Module/x64/Release/Module.dll
+            Module/x64/Release/decompiler.exe
+            Module/x64/Release/Tovek-LICENSE.txt

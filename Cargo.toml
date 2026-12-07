@@ -1,5 +1,14 @@
 [workspace]
-members = ["apps/desktop/src-tauri", "crates/citrine-core"]
+members = [
+    "apps/desktop/src-tauri",
+    "crates/indigo-core",
+    "crates/indigo-offsets",
+    "crates/indigo-ipc",
+    "crates/indigo-luau",
+    "crates/indigo-env",
+    "crates/indigo-renderer",
+    "crates/indigo-module",
+]
 resolver = "3"
 
 [profile.release]

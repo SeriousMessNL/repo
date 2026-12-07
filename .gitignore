@@ -22,4 +22,18 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
+!apps/module/Module/Indigo.sln
 *.sw?
+
+# C++ / MSVC build artifacts
+apps/module/Module/build/
+apps/module/Module/x64/
+apps/module/Module/Win32/
+*.obj
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+*.exp
+*.pch
+*.tlog

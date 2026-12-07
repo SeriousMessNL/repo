@@ -1,0 +1,39 @@
+# Build artifacts
+**/build/
+**/.vsbuild/
+**/obj/
+**/bin/
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.iobj
+*.ipdb
+*.obj
+*.tlog
+*.log
+*.lastbuildstate
+*.cache
+*.FileListAbsolute.txt
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.vcxproj.user
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Local runtime / binaries (deploy targets) - keep source scripts/docs
+Module/build/
+Module/build_verify/
+Module/.vsbuild/
+Module/x64/
+Module/Debug/
+Module/Release/

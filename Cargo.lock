@@ -460,22 +460,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "citrine"
-version = "0.1.0"
-dependencies = [
- "citrine-core",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-opener",
-]
-
-[[package]]
-name = "citrine-core"
-version = "0.1.0"
-
-[[package]]
 name = "combine"
 version = "4.6.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1657,6 +1641,67 @@ dependencies = [
  "serde",
  "serde_core",
 ]
+
+[[package]]
+name = "indigo"
+version = "0.1.0"
+dependencies = [
+ "indigo-core",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-opener",
+]
+
+[[package]]
+name = "indigo-core"
+version = "0.1.0"
+dependencies = [
+ "indigo-ipc",
+ "indigo-offsets",
+]
+
+[[package]]
+name = "indigo-env"
+version = "0.1.0"
+
+[[package]]
+name = "indigo-ipc"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "indigo-luau"
+version = "0.1.0"
+dependencies = [
+ "indigo-offsets",
+]
+
+[[package]]
+name = "indigo-module"
+version = "0.1.0"
+dependencies = [
+ "indigo-env",
+ "indigo-ipc",
+ "indigo-luau",
+ "indigo-offsets",
+ "indigo-renderer",
+]
+
+[[package]]
+name = "indigo-offsets"
+version = "0.1.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "indigo-renderer"
+version = "0.1.0"
 
 [[package]]
 name = "infer"

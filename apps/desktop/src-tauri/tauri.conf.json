@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Citrine",
+  "productName": "Indigo",
   "version": "0.1.0",
-  "identifier": "com.citrine.app",
+  "identifier": "com.indigo.app",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Citrine",
+        "title": "Indigo",
         "width": 800,
         "height": 600
       }

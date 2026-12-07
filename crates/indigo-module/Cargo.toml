@@ -1,0 +1,15 @@
+[package]
+name = "indigo-module"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "indigo_module"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+indigo-offsets = { path = "../indigo-offsets" }
+indigo-ipc = { path = "../indigo-ipc" }
+indigo-luau = { path = "../indigo-luau" }
+indigo-env = { path = "../indigo-env" }
+indigo-renderer = { path = "../indigo-renderer" }

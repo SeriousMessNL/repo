@@ -1,0 +1,67 @@
+{
+  "container": {
+    "path": "C:\\Users\\vyl\\Downloads\\Hyperion.pss.bin.i64",
+    "file_size": 32137744,
+    "magic": "IDA2",
+    "ida_version": 910,
+    "header_size": 109,
+    "data_start": 237,
+    "compression": "zstd",
+    "compressed_size": 32137507,
+    "decompressed_size": 101953902,
+    "md5": "3022a785b0894e213a90dba247b1ee37",
+    "sections": {
+      "id0": 28925952,
+      "id1": 72982528,
+      "nam": 16384,
+      "id2": 0,
+      "til": 5950,
+      "seg": 23084
+    }
+  },
+  "id1": {
+    "layout": "vax3",
+    "version": 3,
+    "nsegments": 4,
+    "page_size": 2048,
+    "npages": 8909,
+    "image_size": 18485249,
+    "bytes_present": 18241912,
+    "segments": [
+      {
+        "start": 131072,
+        "end": 16107008,
+        "size": 15975936,
+        "offset": null,
+        "entropy": 6.7417,
+        "name": ".byfron"
+      },
+      {
+        "start": 16121856,
+        "end": 18121729,
+        "size": 1999873,
+        "offset": null,
+        "entropy": 5.8733,
+        "name": ".rdata"
+      },
+      {
+        "start": 18153472,
+        "end": 18153985,
+        "size": 513,
+        "offset": null,
+        "entropy": 0.4481,
+        "name": ".fptable"
+      },
+      {
+        "start": 18219008,
+        "end": 18485249,
+        "size": 266241,
+        "offset": null,
+        "entropy": 1.8465,
+        "name": ".data"
+      }
+    ]
+  },
+  "image_size": 18485249,
+  "image_entropy": 6.6274
+}

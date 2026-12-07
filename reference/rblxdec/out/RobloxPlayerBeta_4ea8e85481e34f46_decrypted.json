@@ -1,0 +1,220 @@
+{
+  "container": {
+    "path": "C:\\Users\\vyl\\Downloads\\RobloxPlayerBeta_4ea8e85481e34f46_decrypted.exe.i64",
+    "file_size": 405250341,
+    "magic": "IDA2",
+    "ida_version": 950,
+    "header_size": 109,
+    "data_start": 237,
+    "compression": "zstd",
+    "compressed_size": 405250104,
+    "decompressed_size": 2243074703,
+    "md5": "6005ce76d1a0b173d69846a88f2146b5",
+    "sections": {
+      "id0": 1624031232,
+      "id1": 616759296,
+      "nam": 2236416,
+      "id2": 0,
+      "til": 47044,
+      "seg": 711
+    }
+  },
+  "id1": {
+    "layout": "van4",
+    "version": 4,
+    "nsegments": 3,
+    "page_size": 2048,
+    "npages": 75288,
+    "image_size": 156024832,
+    "bytes_present": 154180064,
+    "segments": [
+      {
+        "start": 0,
+        "end": 1536,
+        "size": 1536,
+        "offset": 616751104,
+        "entropy": 3.4703,
+        "name": ".byfron"
+      },
+      {
+        "start": 4096,
+        "end": 154140672,
+        "size": 154136576,
+        "offset": 8192,
+        "entropy": 6.3933,
+        "name": ".idata"
+      },
+      {
+        "start": 155975680,
+        "end": 156024832,
+        "size": 49152,
+        "offset": 616554496,
+        "entropy": 3.915,
+        "name": ".pexlat"
+      }
+    ]
+  },
+  "image_size": 156024832,
+  "image_entropy": 6.345,
+  "pe": {
+    "machine": "0x8664",
+    "image_base": 5368709120,
+    "entry_point": 100450448,
+    "size_of_image": 156024832,
+    "size_of_headers": 1536,
+    "section_alignment": 4096,
+    "file_alignment": 4096,
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 107046876,
+        "raw_size": 107048960,
+        "raw_pointer": 4096,
+        "characteristics": 1610612768,
+        "entropy": 6.5535,
+        "stored": true
+      },
+      {
+        "name": ".rodata",
+        "virtual_address": 107053056,
+        "virtual_size": 2288,
+        "raw_size": 4096,
+        "raw_pointer": 107053056,
+        "characteristics": 1610612768,
+        "entropy": 4.3134,
+        "stored": true
+      },
+      {
+        "name": ".rdata",
+        "virtual_address": 107057152,
+        "virtual_size": 29353482,
+        "raw_size": 29356032,
+        "raw_pointer": 107057152,
+        "characteristics": 1073741888,
+        "entropy": 6.2365,
+        "stored": true
+      },
+      {
+        "name": ".data",
+        "virtual_address": 136413184,
+        "virtual_size": 14378944,
+        "raw_size": 14381056,
+        "raw_pointer": 136413184,
+        "characteristics": 3221225536,
+        "entropy": 1.6621,
+        "stored": true
+      },
+      {
+        "name": ".pdata",
+        "virtual_address": 150794240,
+        "virtual_size": 3327960,
+        "raw_size": 3330048,
+        "raw_pointer": 150794240,
+        "characteristics": 1073741888,
+        "entropy": 7.2526,
+        "stored": true
+      },
+      {
+        "name": ".didat",
+        "virtual_address": 154124288,
+        "virtual_size": 376,
+        "raw_size": 4096,
+        "raw_pointer": 154124288,
+        "characteristics": 3221225536,
+        "entropy": 1.1872,
+        "stored": true
+      },
+      {
+        "name": "CPADinfo",
+        "virtual_address": 154128384,
+        "virtual_size": 56,
+        "raw_size": 4096,
+        "raw_pointer": 154128384,
+        "characteristics": 3221225536,
+        "entropy": 0.7682,
+        "stored": true
+      },
+      {
+        "name": "_RDATA",
+        "virtual_address": 154132480,
+        "virtual_size": 560,
+        "raw_size": 4096,
+        "raw_pointer": 154132480,
+        "characteristics": 1073741888,
+        "entropy": 2.9416,
+        "stored": true
+      },
+      {
+        "name": ".xbld",
+        "virtual_address": 154136576,
+        "virtual_size": 445,
+        "raw_size": 4096,
+        "raw_pointer": 154136576,
+        "characteristics": 3254779968,
+        "entropy": 4.9961,
+        "stored": true
+      },
+      {
+        "name": ".rsrc",
+        "virtual_address": 154140672,
+        "virtual_size": 761016,
+        "raw_size": 761856,
+        "raw_pointer": 154140672,
+        "characteristics": 3221225536,
+        "entropy": -0.0,
+        "stored": false
+      },
+      {
+        "name": ".reloc",
+        "virtual_address": 154902528,
+        "virtual_size": 1070380,
+        "raw_size": 1073152,
+        "raw_pointer": 154902528,
+        "characteristics": 1107296320,
+        "entropy": -0.0,
+        "stored": false
+      },
+      {
+        "name": "tempest",
+        "virtual_address": 155975680,
+        "virtual_size": 20,
+        "raw_size": 4096,
+        "raw_pointer": 155975680,
+        "characteristics": 3221225536,
+        "entropy": 1.1219,
+        "stored": true
+      },
+      {
+        "name": ".byfron",
+        "virtual_address": 155979776,
+        "virtual_size": 594,
+        "raw_size": 4096,
+        "raw_pointer": 155979776,
+        "characteristics": 3221225536,
+        "entropy": 0.6181,
+        "stored": true
+      },
+      {
+        "name": ".idata",
+        "virtual_address": 155983872,
+        "virtual_size": 25502,
+        "raw_size": 28672,
+        "raw_pointer": 155983872,
+        "characteristics": 3221225536,
+        "entropy": 4.7666,
+        "stored": true
+      },
+      {
+        "name": ".pexlat",
+        "virtual_address": 156012544,
+        "virtual_size": 9255,
+        "raw_size": 12288,
+        "raw_pointer": 156012544,
+        "characteristics": 1073741888,
+        "entropy": 4.0623,
+        "stored": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "version": "4ea8e85481e34f46",
+  "role": "decrypted client exe + Hyperion module image reconstructed from IDA databases",
+  "decrypted_client_exe": {
+    "image_base": 5368709120,
+    "size_of_image": 156024832,
+    "size_of_headers": 1536,
+    "entry_point_rva": 100450448,
+    "machine": "0x8664",
+    "sections": [
+      {
+        "name": ".text",
+        "va": 4096,
+        "vsize": 107046876,
+        "raw_size": 107048960,
+        "entropy": 6.5535,
+        "characteristics": 1610612768
+      },
+      {
+        "name": ".rodata",
+        "va": 107053056,
+        "vsize": 2288,
+        "raw_size": 4096,
+        "entropy": 4.3134,
+        "characteristics": 1610612768
+      },
+      {
+        "name": ".rdata",
+        "va": 107057152,
+        "vsize": 29353482,
+        "raw_size": 29356032,
+        "entropy": 6.2365,
+        "characteristics": 1073741888
+      },
+      {
+        "name": ".data",
+        "va": 136413184,
+        "vsize": 14378944,
+        "raw_size": 14381056,
+        "entropy": 1.6621,
+        "characteristics": 3221225536
+      },
+      {
+        "name": ".pdata",
+        "va": 150794240,
+        "vsize": 3327960,
+        "raw_size": 3330048,
+        "entropy": 7.2526,
+        "characteristics": 1073741888
+      },
+      {
+        "name": ".didat",
+        "va": 154124288,
+        "vsize": 376,
+        "raw_size": 4096,
+        "entropy": 1.1872,
+        "characteristics": 3221225536
+      },
+      {
+        "name": "CPADinfo",
+        "va": 154128384,
+        "vsize": 56,
+        "raw_size": 4096,
+        "entropy": 0.7682,
+        "characteristics": 3221225536
+      },
+      {
+        "name": "_RDATA",
+        "va": 154132480,
+        "vsize": 560,
+        "raw_size": 4096,
+        "entropy": 2.9416,
+        "characteristics": 1073741888
+      },
+      {
+        "name": ".xbld",
+        "va": 154136576,
+        "vsize": 445,
+        "raw_size": 4096,
+        "entropy": 4.9961,
+        "characteristics": 3254779968
+      },
+      {
+        "name": ".rsrc",
+        "va": 154140672,
+        "vsize": 761016,
+        "raw_size": 761856,
+        "entropy": -0.0,
+        "characteristics": 3221225536
+      },
+      {
+        "name": ".reloc",
+        "va": 154902528,
+        "vsize": 1070380,
+        "raw_size": 1073152,
+        "entropy": -0.0,
+        "characteristics": 1107296320
+      },
+      {
+        "name": "tempest",
+        "va": 155975680,
+        "vsize": 20,
+        "raw_size": 4096,
+        "entropy": 1.1219,
+        "characteristics": 3221225536
+      },
+      {
+        "name": ".byfron",
+        "va": 155979776,
+        "vsize": 594,
+        "raw_size": 4096,
+        "entropy": 0.6181,
+        "characteristics": 3221225536
+      },
+      {
+        "name": ".idata",
+        "va": 155983872,
+        "vsize": 25502,
+        "raw_size": 28672,
+        "entropy": 4.7666,
+        "characteristics": 3221225536
+      },
+      {
+        "name": ".pexlat",
+        "va": 156012544,
+        "vsize": 9255,
+        "raw_size": 12288,
+        "entropy": 4.0623,
+        "characteristics": 1073741888
+      }
+    ],
+    "missing_sections": [
+      ".rsrc",
+      ".reloc"
+    ],
+    "note": ".rsrc and .reloc are not present in the ID1 byte store; they are zero-filled in the reconstructed image."
+  },
+  "hyperion_module_image": {
+    "segments": [
+      {
+        "name": ".byfron",
+        "start": 131072,
+        "end": 16107008,
+        "size": 15975936,
+        "entropy": 6.7417
+      },
+      {
+        "name": ".rdata",
+        "start": 16121856,
+        "end": 18121729,
+        "size": 1999873,
+        "entropy": 5.8733
+      },
+      {
+        "name": ".fptable",
+        "start": 18153472,
+        "end": 18153985,
+        "size": 513,
+        "entropy": 0.4481
+      },
+      {
+        "name": ".data",
+        "start": 18219008,
+        "end": 18485249,
+        "size": 266241,
+        "entropy": 1.8465
+      }
+    ],
+    "note": "Raw Hyperion module image (build 4ea8) as stored in Hyperion.pss.bin; .byfron is the decrypted protected-code section."
+  }
+}

@@ -1,0 +1,65 @@
+cmake_minimum_required(VERSION 3.20)
+project(kx LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# HTTP via WinHTTP (in-box Windows component, TLS via SChannel — no third-party binary)
+
+# ── Target ────────────────────────────────────────────────────────────────────
+add_library(kx SHARED
+    kx_roblox.cpp
+    kx_scheduler.cpp
+    kx_drawing.cpp
+    kx_bindings.cpp
+    kx_scan.cpp
+    kx_entry.cpp
+)
+
+target_include_directories(kx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+target_link_libraries(kx PRIVATE
+    winhttp
+    d3d11
+    d2d1
+    dwrite
+    dxgi
+    windowscodecs
+    Psapi
+    shlwapi
+    shell32
+)
+
+# ── MSVC x64 flags ────────────────────────────────────────────────────────────
+if(MSVC)
+    target_compile_options(kx PRIVATE
+        /W3
+        /EHsc
+        /MP                 # parallel compilation
+        /Gy                 # function-level linking
+        /GF                 # string pooling
+        $<$<CONFIG:Release>:/O2 /GL /MT>   # /MT = static CRT, no MSVCP/VCRUNTIME DLL deps
+        $<$<CONFIG:Debug>:/Od /Zi /MTd>
+    )
+    target_link_options(kx PRIVATE
+        $<$<CONFIG:Release>:/LTCG /OPT:REF /OPT:ICF>
+        /ENTRY:kx_raw_entry
+    )
+    # Suppress 4530 (exception handler used without /EHsc on some headers)
+    target_compile_definitions(kx PRIVATE _CRT_SECURE_NO_WARNINGS _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS)
+endif()
+
+# Output the DLL next to Roblox for easy injection during development.
+# Change this path to match the active Roblox version on the target machine.
+set_target_properties(kx PROPERTIES
+    OUTPUT_NAME "kx"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/out"
+)
+
+# ── Post-build: copy next to the Katalyst UI executable (optional) ────────────
+# Uncomment and adjust the path once the Katalyst C# project has an output dir.
+# add_custom_command(TARGET kx POST_BUILD
+#     COMMAND ${CMAKE_COMMAND} -E copy
+#         $<TARGET_FILE:kx>
+#         "${CMAKE_SOURCE_DIR}/../Katalyst/bin/$<CONFIG>/kx.dll"
+# )

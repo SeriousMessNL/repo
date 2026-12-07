@@ -1,0 +1,239 @@
+{
+  "version": "a6be0dc9d0dd480e",
+  "role": "installed protected client (on-disk); Hyperion/Byfron layout matching the public DecryptBlox offsets",
+  "client_exe": {
+    "path": "C:\\Users\\vyl\\AppData\\Local\\Roblox\\Versions\\version-a6be0dc9d0dd480e\\RobloxPlayerBeta.exe",
+    "file_size": 145310672,
+    "image_base": 5368709120,
+    "size_of_image": 156057600,
+    "size_of_headers": 1536,
+    "entry_point_rva": 156049412,
+    "sections": [
+      {
+        "name": ".text",
+        "va": 4096,
+        "vsize": 106412556,
+        "raw": 1536,
+        "raw_size": 106413056,
+        "entropy": 8.0,
+        "characteristics": 32
+      },
+      {
+        "name": ".rodata",
+        "va": 106418176,
+        "vsize": 2288,
+        "raw": 106414592,
+        "raw_size": 2560,
+        "entropy": 4.3134,
+        "characteristics": 1610612768
+      },
+      {
+        "name": ".rdata",
+        "va": 106422272,
+        "vsize": 30217332,
+        "raw": 106417152,
+        "raw_size": 30217728,
+        "entropy": 6.2842,
+        "characteristics": 1073741888
+      },
+      {
+        "name": ".data",
+        "va": 136642560,
+        "vsize": 14145712,
+        "raw": 136634880,
+        "raw_size": 3422208,
+        "entropy": 6.9288,
+        "characteristics": 3221225536
+      },
+      {
+        "name": "(unnamed)",
+        "va": 150790144,
+        "vsize": 3193620,
+        "raw": 140057088,
+        "raw_size": 3193856,
+        "entropy": 7.9999,
+        "characteristics": 1073741888
+      },
+      {
+        "name": ".didat",
+        "va": 153985024,
+        "vsize": 376,
+        "raw": 143250944,
+        "raw_size": 512,
+        "entropy": 3.0763,
+        "characteristics": 3221225536
+      },
+      {
+        "name": "CPADinfo",
+        "va": 153989120,
+        "vsize": 56,
+        "raw": 143251456,
+        "raw_size": 512,
+        "entropy": 0.7682,
+        "characteristics": 3221225536
+      },
+      {
+        "name": "_RDATA",
+        "va": 153993216,
+        "vsize": 560,
+        "raw": 143251968,
+        "raw_size": 1024,
+        "entropy": 2.9553,
+        "characteristics": 1073741888
+      },
+      {
+        "name": "ls",
+        "va": 153997312,
+        "vsize": 134584,
+        "raw": 143252992,
+        "raw_size": 134656,
+        "entropy": 4.3971,
+        "characteristics": 1073741888
+      },
+      {
+        "name": ".xbld",
+        "va": 154132480,
+        "vsize": 445,
+        "raw": 143387648,
+        "raw_size": 512,
+        "entropy": 4.9961,
+        "characteristics": 3254779968
+      },
+      {
+        "name": ".rsrc",
+        "va": 154136576,
+        "vsize": 761016,
+        "raw": 143388160,
+        "raw_size": 761344,
+        "entropy": 3.5698,
+        "characteristics": 3221225536
+      },
+      {
+        "name": ".reloc",
+        "va": 154898432,
+        "vsize": 1148904,
+        "raw": 144149504,
+        "raw_size": 1148928,
+        "entropy": 5.4667,
+        "characteristics": 1107296320
+      },
+      {
+        "name": "tempest",
+        "va": 156049408,
+        "vsize": 20,
+        "raw": 145298432,
+        "raw_size": 512,
+        "entropy": 1.1219,
+        "characteristics": 3221225536
+      },
+      {
+        "name": ".byfron",
+        "va": 156053504,
+        "vsize": 594,
+        "raw": 145298944,
+        "raw_size": 1024,
+        "entropy": 0.6657,
+        "characteristics": 3221225536
+      }
+    ]
+  },
+  "hyperion_dll": {
+    "path": "C:\\Users\\vyl\\AppData\\Local\\Roblox\\Versions\\version-a6be0dc9d0dd480e\\RobloxPlayerBeta.dll",
+    "file_size": 18377200,
+    "image_base": 6442450944,
+    "size_of_image": 18677760,
+    "size_of_headers": 1024,
+    "entry_point_rva": 2551328,
+    "sections": [
+      {
+        "name": ".rdata",
+        "va": 65536,
+        "vsize": 2005332,
+        "raw": 1024,
+        "raw_size": 2005504,
+        "entropy": 5.8574,
+        "characteristics": 1073741888
+      },
+      {
+        "name": ".fptable",
+        "va": 2097152,
+        "vsize": 256,
+        "raw": 2006528,
+        "raw_size": 512,
+        "entropy": -0.0,
+        "characteristics": 3221225536
+      },
+      {
+        "name": ".data",
+        "va": 2162688,
+        "vsize": 266330,
+        "raw": 2007040,
+        "raw_size": 266752,
+        "entropy": 0.1776,
+        "characteristics": 3221225536
+      },
+      {
+        "name": ".byfron",
+        "va": 2490368,
+        "vsize": 16035190,
+        "raw": 2273792,
+        "raw_size": 16035328,
+        "entropy": 6.7897,
+        "characteristics": 1610612768
+      },
+      {
+        "name": ".rsrc",
+        "va": 18546688,
+        "vsize": 28664,
+        "raw": 18309120,
+        "raw_size": 28672,
+        "entropy": 7.9923,
+        "characteristics": 1073741888
+      },
+      {
+        "name": ".reloc",
+        "va": 18612224,
+        "vsize": 28352,
+        "raw": 18337792,
+        "raw_size": 28672,
+        "entropy": 5.4578,
+        "characteristics": 1107296320
+      }
+    ]
+  },
+  "decryptblox_offsets": {
+    "note": "offsets used by the public DecryptBlox emulation decryptor; they match this DLL layout",
+    "Byfron": 2273792,
+    "ByfronOffset": 2490368,
+    "ByfronSize": 16035190,
+    "Data": 2162688,
+    "DataEnd": 2490368,
+    "Tail": 18522112,
+    "KuedHandler": 6213824,
+    "Start1": 6334480,
+    "End1": 6334712,
+    "SyscallCheck": 6579451,
+    "RtlAlloc": 11764831,
+    "RtlAlloc2": 11764837,
+    "Ret1": 4096,
+    "ClientSize": 4096,
+    "Text": 1536,
+    "TextRva": 4096,
+    "TextSize": 106413056,
+    "TextEnd": 106414080,
+    "Size3": 32768
+  },
+  "emulation_bases": {
+    "Dll": 6442450944,
+    "Exe": 140698701332480,
+    "Secret": 2962518638592,
+    "PageTable": 2961379950592,
+    "Heap": 206158430208,
+    "Stack": 68719476736,
+    "Teb": 137438953472,
+    "Peb": 137439019008,
+    "Ldr": 137439023104,
+    "Ntdll": 140724293664768,
+    "KuserShared": 2147352576
+  }
+}

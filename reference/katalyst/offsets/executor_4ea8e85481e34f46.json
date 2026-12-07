@@ -1,0 +1,703 @@
+{
+  "schema": 1,
+  "generator": "rblxdec/execscan.py",
+  "build": "4ea8e85481e34f46",
+  "image": {
+    "file": "C:\\Users\\vyl\\Documents\\Default Project\\rblxdec\\out\\RobloxPlayerBeta_4ea8e85481e34f46_decrypted.image.bin",
+    "sha256": "7a0e25ae4dac783a1f062c415d2ba5048275b6e301061c44d941ed604b0af3ae",
+    "size": 156024832,
+    "image_base": 5368709120,
+    "entry_rva": 100450448,
+    "sections": [
+      {
+        "name": ".text",
+        "va": 4096,
+        "vsize": 107046876,
+        "raw": 4096,
+        "raw_size": 107048960
+      },
+      {
+        "name": ".rodata",
+        "va": 107053056,
+        "vsize": 2288,
+        "raw": 107053056,
+        "raw_size": 4096
+      },
+      {
+        "name": ".rdata",
+        "va": 107057152,
+        "vsize": 29353482,
+        "raw": 107057152,
+        "raw_size": 29356032
+      },
+      {
+        "name": ".data",
+        "va": 136413184,
+        "vsize": 14378944,
+        "raw": 136413184,
+        "raw_size": 14381056
+      },
+      {
+        "name": ".pdata",
+        "va": 150794240,
+        "vsize": 3327960,
+        "raw": 150794240,
+        "raw_size": 3330048
+      },
+      {
+        "name": ".didat",
+        "va": 154124288,
+        "vsize": 376,
+        "raw": 154124288,
+        "raw_size": 4096
+      },
+      {
+        "name": "CPADinfo",
+        "va": 154128384,
+        "vsize": 56,
+        "raw": 154128384,
+        "raw_size": 4096
+      },
+      {
+        "name": "_RDATA",
+        "va": 154132480,
+        "vsize": 560,
+        "raw": 154132480,
+        "raw_size": 4096
+      },
+      {
+        "name": ".xbld",
+        "va": 154136576,
+        "vsize": 445,
+        "raw": 154136576,
+        "raw_size": 4096
+      },
+      {
+        "name": ".rsrc",
+        "va": 154140672,
+        "vsize": 761016,
+        "raw": 154140672,
+        "raw_size": 761856
+      },
+      {
+        "name": ".reloc",
+        "va": 154902528,
+        "vsize": 1070380,
+        "raw": 154902528,
+        "raw_size": 1073152
+      },
+      {
+        "name": "tempest",
+        "va": 155975680,
+        "vsize": 20,
+        "raw": 155975680,
+        "raw_size": 4096
+      },
+      {
+        "name": ".byfron",
+        "va": 155979776,
+        "vsize": 594,
+        "raw": 155979776,
+        "raw_size": 4096
+      },
+      {
+        "name": ".idata",
+        "va": 155983872,
+        "vsize": 25502,
+        "raw": 155983872,
+        "raw_size": 28672
+      },
+      {
+        "name": ".pexlat",
+        "va": 156012544,
+        "vsize": 9255,
+        "raw": 156012544,
+        "raw_size": 12288
+      }
+    ],
+    "functions": 277330
+  },
+  "functions": {
+    "luau_execute": {
+      "rva": 40540592,
+      "size": 52080,
+      "signature": {
+        "name": "luau_execute",
+        "bytes": "488bc448894808555356574154415541564157488da8f8fcffff4881ecc80300000f2970a8488d7150",
+        "mask": "0101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "interpreter body; references 'C stack overflow'; 52080 bytes",
+      "confidence": "verified"
+    },
+    "luau_execute_singlestep": {
+      "rva": 40592745,
+      "size": 49851,
+      "signature": {
+        "name": "luau_execute_singlestep",
+        "bytes": "48899c24e80300004889bc24e00300004c89ac24d80300004c89b424d00300004c89bc24c80300000f29b424b0030000",
+        "mask": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "second interpreter twin, 49851 bytes, no direct callers (reached through a function pointer)",
+      "confidence": "verified"
+    },
+    "luaD_call": {
+      "rva": 40281424,
+      "size": 2189,
+      "signature": {
+        "name": "luaD_call",
+        "bytes": "48895c241055565741544155415641574883ec700fb74128488bd966ffc0418bf8668941284c8beab9c8000000",
+        "mask": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "2189 bytes; calls luau_execute and luaD_precall; references 'C stack overflow'",
+      "confidence": "verified"
+    },
+    "luaD_precall": {
+      "rva": 40294144,
+      "size": 277,
+      "signature": {
+        "name": "luaD_precall",
+        "bytes": "48895c2408574883ec20488bfa488bd90fb6430384c074083c7f0f85ea000000488b4b20488b53504803cf",
+        "mask": "01010101010101010101010101010101010101010101010101010101000000000101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "277 bytes; called by luaD_call; calls luaV_tryfuncTM; checks L->status 0/0x7f",
+      "confidence": "verified"
+    },
+    "luaD_rawrunprotected": {
+      "rva": 40281152,
+      "size": 35,
+      "signature": {
+        "name": "luaD_rawrunprotected",
+        "bytes": "48894c24084883ec38488bc2498bd0ff15eb08fb0333c0eb048b4424484883c438c3",
+        "mask": "01010101010101010101010101010101010000000001010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "35 bytes per .pdata; indirect call through .rdata slot 0x661ad40",
+      "confidence": "verified"
+    },
+    "luaD_seterrorobj": {
+      "rva": 40283616,
+      "size": 4342,
+      "signature": {
+        "name": "luaD_seterrorobj",
+        "bytes": "48895c240848896c241048897424204c894424185741544155415641574883ec404d8be8488be983ea02",
+        "mask": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "called from resume error paths; writes the error TValue into L->top",
+      "confidence": "verified"
+    },
+    "luaD_growstack": {
+      "rva": 40256224,
+      "size": 200,
+      "signature": {
+        "name": "luaD_growstack",
+        "bytes": "48895c24084889742418574883ec20488bd9bf0100000081fa401f00000f8f910000004c8b4168498bc0",
+        "mask": "010101010101010101010101010101010101010101010101010101010101010000000001010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "stack-grow helper called by every push with edx=1 (LUA_MULTRET guard)",
+      "confidence": "verified"
+    },
+    "lua_resume": {
+      "rva": 40304496,
+      "size": 32,
+      "signature": {
+        "name": "lua_resume",
+        "bytes": "4889742410574883ec204963f0488bf9448bc6e848feffff85c0756e488b476048895c2430488b8070060000",
+        "mask": "0101010101010101010101010101010101010101000000000101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "reads L->global(+0x60)->cb.preresume(+0x670), calls rawrunprotected with resume, then ->cb.postresume(+0x680)",
+      "confidence": "verified"
+    },
+    "resume": {
+      "rva": 40294432,
+      "size": 2170,
+      "signature": {
+        "name": "resume",
+        "bytes": "48895424105355565741544155415641574883ec7880790300488bf2488bd90f8567070000483b5170",
+        "mask": "0101010101010101010101010101010101010101010101010101010101010101010000000001010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "callback passed to rawrunprotected by lua_resume; references 'cannot resume dead coroutine'",
+      "confidence": "verified"
+    },
+    "resume_finish": {
+      "rva": 40304256,
+      "size": 10,
+      "signature": {
+        "name": "resume_finish",
+        "bytes": "48895c2418574883ec2048896c2430418be88bfa488bd985d274664889742438488bcbe8f8e1ffff488bf0",
+        "mask": "01010101010101010101010101010101010101010101010101010101010101010101010100000000010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "called by lua_resume after rawrunprotected; reads global+0x698",
+      "confidence": "verified"
+    },
+    "resume_handle": {
+      "rva": 40300192,
+      "size": 13,
+      "signature": {
+        "name": "resume_handle",
+        "bytes": "40534883ec30488b4208488bd948896c2440488974244848897c2450488bfa4c897c24204c8b38",
+        "mask": "010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "error handler passed to rawrunprotected from resume_finish",
+      "confidence": "verified"
+    },
+    "callerrfunc": {
+      "rva": 40297168,
+      "size": 3018,
+      "signature": {
+        "name": "callerrfunc",
+        "bytes": "405355565741544155415641574883ec68488b41684c8d05f4b1c405488bd949b9",
+        "mask": "010101010101010101010101010101010101010101010101000000000101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "runs the error function from CallInfo->errfunc(+0x20)",
+      "confidence": "verified"
+    },
+    "luau_load": {
+      "rva": 40442832,
+      "size": 23208,
+      "signature": {
+        "name": "luau_load",
+        "bytes": "488954241048894c2408555356574154415541564157488dac2488faffff4881ec780600004c8be18b5a48",
+        "mask": "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "23208 bytes; reads reader struct [rdx+0x40]/[rdx+0x48]; calls luaO_chunkid",
+      "confidence": "verified"
+    },
+    "luau_poscall": {
+      "rva": 40540208,
+      "size": 148,
+      "signature": {
+        "name": "luau_poscall",
+        "bytes": "48895c240848897c2410488b79504c8bca4c8b59684c8bd1448b4728488d5fd0488b47084585c07446",
+        "mask": "0101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "148 bytes; ci->func(+8)/base(+0x10)/top(+0x18)/nresults(+0x28); cmp nresults,-1",
+      "confidence": "verified"
+    },
+    "luau_pospcallsuccess": {
+      "rva": 40540368,
+      "size": 213,
+      "signature": {
+        "name": "luau_pospcallsuccess",
+        "bytes": "48895c2408488b51504c8bd18b4228488d5ad04c8b420885c0448d58ff440f4ed8498bc04983c010c70001000000",
+        "mask": "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "213 bytes; (nresults>0)?nresults-1:nresults; boolean TValue; ci->errfunc(+0x20)",
+      "confidence": "verified"
+    },
+    "luaG_runerror": {
+      "rva": 40507296,
+      "size": 88,
+      "signature": {
+        "name": "luaG_runerror",
+        "bytes": "488bc4488950104c8940184c894820534881ec20020000488bd94c8d48184c8bc2488d4c2420ba00020000",
+        "mask": "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "88 bytes; fixed-arity wrapper around luaG_runerrorL",
+      "confidence": "verified"
+    },
+    "luaL_argerrorL": {
+      "rva": 40317088,
+      "size": 236,
+      "signature": {
+        "name": "luaL_argerrorL",
+        "bytes": "48895c240848896c24104889742418574883ec30498be88bf2488bd9e8dffeffff8bd6488bcb488bf8",
+        "mask": "0101010101010101010101010101010101010101010101010101010101000000000101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "236 bytes; references 'invalid argument #%d to ...'",
+      "confidence": "verified"
+    },
+    "luaH_newkey": {
+      "rva": 40399984,
+      "size": 5220,
+      "signature": {
+        "name": "luaH_newkey",
+        "bytes": "488bc448895810488970184c8948205557415441554157488d68a14881ec900000004533c94c897008",
+        "mask": "0101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "5220 bytes; references 'table index is nil'",
+      "confidence": "verified"
+    },
+    "luaV_tryfuncTM": {
+      "rva": 40414944,
+      "size": 328,
+      "signature": {
+        "name": "luaV_tryfuncTM",
+        "bytes": "4883ec284c8bca4c8bd148634a0c8bd183ea06744283ea02742e83ea03742083fa01740e498b42604c8b84c848040000",
+        "mask": "010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "328 bytes; called by luaD_precall; tries __call",
+      "confidence": "verified"
+    },
+    "luaO_chunkid": {
+      "rva": 40502096,
+      "size": 639,
+      "signature": {
+        "name": "luaO_chunkid",
+        "bytes": "48895c2408574883ec20410fb600498bd8488bf93c3d0f85d20000004981f900010000770f498d4001",
+        "mask": "0101010101010101010101010101010101010101010101010000000001010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "639 bytes; formats chunk ids; called by luau_load and error paths",
+      "confidence": "verified"
+    },
+    "lua_pushlightuserdata": {
+      "rva": 40261376,
+      "size": 109,
+      "signature": {
+        "name": "lua_pushlightuserdata",
+        "bytes": "48895c2408574883ec204c8b4150488bfa488b4168488bd94883c010493b4018760eba01000000e8",
+        "mask": "01010101010101010101010101010101010101010101010101010101010101010101010101010101",
+        "confirm": "c7400c02000000"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "109 bytes; bounds-checks L->top vs ci->top, writes tt=2 at +0xc",
+      "confidence": "verified"
+    },
+    "lua_pushinteger": {
+      "rva": 40260784,
+      "size": 110,
+      "signature": {
+        "name": "lua_pushinteger",
+        "bytes": "48895c2408574883ec204c8b41508bfa488b4168488bd94883c010493b4018760eba01000000e8",
+        "mask": "010101010101010101010101010101010101010101010101010101010101010101010101010101",
+        "confirm": "c7400c03000000"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "110 bytes; cvtdq2pd then writes tt=3 at +0xc",
+      "confidence": "verified"
+    },
+    "luaM_newgco_lua_State": {
+      "rva": 40509440,
+      "size": 53,
+      "signature": {
+        "name": "luaM_newgco_lua_State",
+        "bytes": "48895c241048896c2418565741574883ec40440fb67904488be9488b7160480fbe0d4a76c10585c90f88",
+        "mask": "010101010101010101010101010101010101010101010101010101010101010101010000000001010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "53 bytes; hardcodes 0x130 allocation size, links into the gc list",
+      "confidence": "verified"
+    },
+    "lua_newthread_ctor": {
+      "rva": 40439440,
+      "size": 232,
+      "signature": {
+        "name": "lua_newthread_ctor",
+        "bytes": "48895c240848896c2410488974241857415641574883ec20458bf14d8bf8488bea488bf9e8",
+        "mask": "01010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "232 bytes; allocates lua_State, copies status bytes from a descriptor table, encodes top",
+      "confidence": "verified"
+    },
+    "lua_thread_attach": {
+      "rva": 40482416,
+      "size": 128,
+      "signature": {
+        "name": "lua_thread_attach",
+        "bytes": "48895c2408574883ec30488bda488bf9e87b6900004c8b4b084c8bd84983c1704c8d50704d8b014d2bc1",
+        "mask": "010101010101010101010101010101010100000000010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "128 bytes; copies L+0x98, re-encodes top, stores new thread at [struct+0x10]",
+      "confidence": "verified"
+    },
+    "luaA_toobject": {
+      "rva": 40256000,
+      "size": 110,
+      "signature": {
+        "name": "luaA_toobject",
+        "bytes": "4883ec284c8d15bdd7320485d27e2b4c8b4170498bc24983c0f04863d248c1e2044c03c24c3b4168490f42c0",
+        "mask": "0101010101010100000000010101010101010101010100000000010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "110 bytes; index2addr: L->base(+0x70)/L->top(+0x68), returns nullptr for luaO_nilobject",
+      "confidence": "verified"
+    },
+    "luaD_throw": {
+      "rva": 40281200,
+      "size": 38,
+      "signature": {
+        "name": "luaD_throw",
+        "bytes": "4883ec58448bc2488bd1488d4c2420e85cfeffff488d15c53dba05488d4c2420e82b329803cccccccc",
+        "mask": "0101010101010101010101010101010100000000010101000000000101010101010000000001010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "longjmp/panic path; called with errcode 2 from luaG_runerror",
+      "confidence": "verified"
+    },
+    "luaO_pushfstring": {
+      "rva": 40502048,
+      "size": 34,
+      "signature": {
+        "name": "luaO_pushfstring",
+        "bytes": "48895424104c894424184c894c24204883ec284c8d442440e8c3f2ffff4883c428c3",
+        "mask": "01010101010101010101010101010101010101010101010101000000000101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "variadic formatter called with a literal format by luaG_addinfo",
+      "confidence": "verified",
+      "disambiguation": "6 signature matches; bound to the VM copy containing luau_execute"
+    },
+    "luaG_addinfo": {
+      "rva": 40504384,
+      "size": 118,
+      "signature": {
+        "name": "luaG_addinfo",
+        "bytes": "40535641544881ec80010000488b59504c8be2488bf1488b430883780c077556488b0080780600754d",
+        "mask": "0101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "builds '%s:%d: %s' via luaO_chunkid and luaO_pushfstring",
+      "confidence": "verified"
+    },
+    "luaL_errorL": {
+      "rva": 40321136,
+      "size": 3673,
+      "signature": {
+        "name": "luaL_errorL",
+        "bytes": "488bc448895010488948084c8940184c8948205355565741544155415641574881ec98020000ba01000000",
+        "mask": "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "formats and throws; called from every branch of luaL_argerrorL",
+      "confidence": "verified"
+    },
+    "currfuncname": {
+      "rva": 40316832,
+      "size": 119,
+      "signature": {
+        "name": "currfuncname",
+        "bytes": "48895c2408574883ec20488b4150488bf9483b41207650488b4008488b104885d27444807a0600743e",
+        "mask": "0101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+      },
+      "method": "signature (derived from verified entry)",
+      "evidence": "called by luaL_argerrorL to name the function in the error message",
+      "confidence": "verified"
+    },
+    "luaO_nilobject": {
+      "rva": 110696904,
+      "size": 0,
+      "kind": "data",
+      "method": "xref from a verified function",
+      "evidence": "static nil TValue; luaA_toobject returns nullptr when the computed slot is this address",
+      "confidence": "verified",
+      "signature": {
+        "kind": "data",
+        "ref_from": "luaA_toobject",
+        "lea_off": 4
+      }
+    },
+    "luaH_dummynode": {
+      "rva": 110585768,
+      "size": 0,
+      "kind": "data",
+      "method": "xref from a verified function",
+      "evidence": "LuaNode (0x20 bytes, val+key, both nil); luaH_newkey compares t->node against it",
+      "confidence": "verified",
+      "signature": {
+        "kind": "data",
+        "ref_from": "luaH_newkey",
+        "lea_off": 75
+      }
+    }
+  },
+  "structs": {
+    "lua_State": {
+      "flags": 2,
+      "status": 3,
+      "activememcat": 4,
+      "isactive": 5,
+      "nCcalls": 40,
+      "baseCcalls": 42,
+      "stacksize": 68,
+      "ci": 80,
+      "global": 96,
+      "top": 104,
+      "base": 112,
+      "proto": 120,
+      "thread_id": 204,
+      "thread_ctx": 232
+    },
+    "CallInfo": {
+      "func": 8,
+      "base": 16,
+      "top": 24,
+      "errfunc": 32,
+      "nresults": 40,
+      "flags": 44,
+      "size": 48
+    },
+    "TValue": {
+      "value": 0,
+      "extra": 8,
+      "tt": 12,
+      "size": 16
+    },
+    "global_State": {
+      "mainthread": 480,
+      "cb_preresume": 1648,
+      "cb_postresume": 1664,
+      "cb_in_resume": 1688,
+      "thread_id_counter": 21896
+    }
+  },
+  "struct_notes": {
+    "lua_State": {
+      "flags": "byte; bit 2",
+      "status": "byte; 0=ok, 0x7f=yielded",
+      "activememcat": "byte",
+      "isactive": "byte",
+      "nCcalls": "u16",
+      "baseCcalls": "u16",
+      "stacksize": "int",
+      "ci": "CallInfo*",
+      "global": "global_State*",
+      "top": "TValue* (xor-encoded at construction)",
+      "base": "TValue*",
+      "proto": "Proto* (main-thread frame)",
+      "thread_id": "int; from global+0x5588 counter",
+      "thread_ctx": "thread descriptor"
+    },
+    "CallInfo": {
+      "func": "TValue*",
+      "base": "TValue*",
+      "top": "TValue*",
+      "errfunc": "int",
+      "nresults": "int",
+      "flags": "u32; 2 = protected, 8 = opyield",
+      "size": ""
+    },
+    "TValue": {
+      "value": "8 bytes",
+      "extra": "8 bytes",
+      "tt": "u32; nil=0, bool=1, lightud=2, number=3, thread=9",
+      "size": ""
+    },
+    "global_State": {
+      "mainthread": "lua_State*",
+      "cb_preresume": "void (*)(lua_State*)",
+      "cb_postresume": "void (*)(lua_State*)",
+      "cb_in_resume": "int",
+      "thread_id_counter": "u32"
+    }
+  },
+  "checks": [
+    {
+      "check": "TValue.tt == 0x0c (number)",
+      "ok": true,
+      "detail": "mov dword ptr [reg+0xc], 3"
+    },
+    {
+      "check": "lua_State.ci == 0x50",
+      "ok": true,
+      "detail": "mov r8, [rcx+0x50]"
+    },
+    {
+      "check": "lua_State.top == 0x68",
+      "ok": true,
+      "detail": "mov rax, [rcx+0x68]"
+    },
+    {
+      "check": "CallInfo.top == 0x18",
+      "ok": true,
+      "detail": "cmp rax, [r8+0x18]"
+    },
+    {
+      "check": "TValue.tt == 0x0c (lightuserdata=2)",
+      "ok": true,
+      "detail": "mov dword ptr [reg+0xc], 2"
+    },
+    {
+      "check": "lua_State.global == 0x60",
+      "ok": true,
+      "detail": "mov rax, [rdi+0x60]"
+    },
+    {
+      "check": "global_State.cb.preresume == 0x670",
+      "ok": true,
+      "detail": "mov rax, [rax+0x670]"
+    },
+    {
+      "check": "global_State.cb.postresume == 0x680",
+      "ok": true,
+      "detail": "mov rax, [rcx+0x680]"
+    },
+    {
+      "check": "global_State.cb.in_resume == 0x698",
+      "ok": true,
+      "detail": "mov rax, [rcx+0x698]"
+    },
+    {
+      "check": "global_State.mainthread == 0x1e0",
+      "ok": true,
+      "detail": "cmp [rcx+0x1e0], rax"
+    },
+    {
+      "check": "CallInfo.func == 0x08",
+      "ok": true,
+      "detail": "mov rax, [rdi+8]"
+    },
+    {
+      "check": "CallInfo.nresults == 0x28",
+      "ok": true,
+      "detail": "cmp dword ptr [rdi+0x28], -1"
+    },
+    {
+      "check": "CallInfo.size == 0x30",
+      "ok": true,
+      "detail": "lea rbx, [rdi-0x30]"
+    }
+  ],
+  "unresolved": [
+    {
+      "name": "RobloxThread::IdentityPtr",
+      "a6be_reference": "0x861C4E8 (a6be)",
+      "reason": "RobloxExtraSpace::Shared has no RTTI and the FLog identity string has no static xref"
+    },
+    {
+      "name": "RobloxProperty::KTable",
+      "a6be_reference": "0x85EBAB0 (a6be)",
+      "reason": "property descriptor table; no static anchor found yet"
+    },
+    {
+      "name": "RobloxProperty::NameManagerPtr",
+      "a6be_reference": "0x866FFB8 (a6be)",
+      "reason": "global; needs a runtime heap walk"
+    },
+    {
+      "name": "DataModel::FakeDataModelPointer",
+      "a6be_reference": "0x8F87688 (a6be)",
+      "reason": "global; needs a runtime heap walk"
+    },
+    {
+      "name": "RawScheduler",
+      "a6be_reference": "0x8F17A58 (a6be)",
+      "reason": "task scheduler global; job list can be located from the 'Heartbeat' job at runtime"
+    },
+    {
+      "name": "OpcodeLookupTable",
+      "a6be_reference": "0x740D660 (a6be)",
+      "reason": "wire opcode table; derive with Bytecode::OpcodeWireMultiplier"
+    }
+  ],
+  "failures": []
+}
