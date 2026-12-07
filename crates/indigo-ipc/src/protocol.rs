@@ -2,6 +2,7 @@
 //! line-oriented output stream (`127.0.0.1:6970`) with 32-byte hex token auth.
 
 use crate::settings::token_path;
+use serde_json::Value::String;
 use std::fs;
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -149,31 +150,50 @@ pub fn send_config(key: &str, enabled: bool) -> io::Result<()> {
 
 pub fn spawn_exec_server<F>(token: Token, on_message: F) -> io::Result<std::thread::JoinHandle<()>>
 where
-    F: Fn(String) + Send + Sync + 'static,
+    F: Fn(std::string::String) + Send + Sync + 'static,
 {
     let listener = TcpListener::bind((EXEC_HOST, EXEC_PORT))?;
     let handler = Arc::new(on_message);
     Ok(std::thread::spawn(move || {
-        for stream in listener.incoming().flatten() {
-            let mut stream = stream;
+        for result in listener.incoming() {
+            let mut stream = match result {
+                Ok(stream) => stream,
+                Err(e) => {
+                    eprintln!("[Exec Server] Failed to accept incoming connection: {e}");
+                    continue;
+                }
+            };
             let mut rx_token = [0u8; TOKEN_LEN];
-            if stream.read_exact(&mut rx_token).is_err() || !constant_time_eq(&rx_token, &token) {
+            if let Err(e) = stream.read_exact(&mut rx_token) {
+                eprintln!("[Exec Server] Failed to read rx_token {e}");
+                continue;
+            }
+            if !constant_time_eq(&rx_token, &token) {
+                eprintln!("[Exec Server] Invalid token received");
                 continue;
             }
             let mut len_buf = [0u8; 4];
-            if stream.read_exact(&mut len_buf).is_err() {
+            if let Err(e) = stream.read_exact(&mut len_buf) {
+                eprintln!("[Exec Server] Failed to read payload len: {e}");
                 continue;
             }
             let len = u32::from_be_bytes(len_buf) as usize;
             if len == 0 || len > MAX_PAYLOAD_BYTES {
+                eprintln!("[Exec Server] Invalid payload size");
                 continue;
             }
             let mut buf = vec![0u8; len];
-            if stream.read_exact(&mut buf).is_err() {
+            if let Err(e) = stream.read_exact(&mut buf) {
+                eprintln!("[Exec Server] Failed to read payload: {e}");
                 continue;
             }
-            if let Ok(text) = String::from_utf8(buf) {
-                handler(text);
+            match std::string::String::from_utf8(buf) {
+                Ok(text) => {
+                    handler(text);
+                }
+                Err(e) => {
+                    eprintln!("[Exec Server] UTF-8 Conversion error: {e}");
+                }
             }
         }
     }))
@@ -201,8 +221,14 @@ pub fn spawn_output_server(
 ) -> io::Result<std::thread::JoinHandle<()>> {
     let listener = TcpListener::bind((EXEC_HOST, OUTPUT_PORT))?;
     Ok(std::thread::spawn(move || {
-        for stream in listener.incoming().flatten() {
-            let mut stream = stream;
+        for result in listener.incoming() {
+            let mut stream = match result {
+                Ok(stream) => stream,
+                Err(e) => {
+                    eprintln!("[Output Server] Failed to accept incoming connection: {e}");
+                    continue;
+                }
+            };
             let mut rx_token = [0u8; TOKEN_LEN];
             if stream.read_exact(&mut rx_token).is_err() || !constant_time_eq(&rx_token, &token) {
                 continue;

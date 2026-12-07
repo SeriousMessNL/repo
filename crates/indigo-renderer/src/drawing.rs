@@ -29,20 +29,65 @@ impl Default for DrawingBase {
             visible: true,
             z_index: 0,
             transparency: 1.0,
-            color: Color3 { r: 1.0, g: 1.0, b: 1.0 },
+            color: Color3 {
+                r: 1.0,
+                g: 1.0,
+                b: 1.0,
+            },
         }
     }
 }
 
 #[derive(Debug, Clone)]
 pub enum DrawingPrimitive {
-    Line { base: DrawingBase, from: Vec2, to: Vec2, thickness: f32 },
-    Text { base: DrawingBase, text: String, position: Vec2, size: f32, center: bool, outline: bool },
-    Circle { base: DrawingBase, position: Vec2, radius: f32, num_sides: i32, filled: bool },
-    Square { base: DrawingBase, position: Vec2, size: Vec2, filled: bool },
-    Quad { base: DrawingBase, a: Vec2, b: Vec2, c: Vec2, d: Vec2, filled: bool },
-    Triangle { base: DrawingBase, a: Vec2, b: Vec2, c: Vec2, filled: bool },
-    Image { base: DrawingBase, position: Vec2, size: Vec2, data: Vec<u8> },
+    Line {
+        base: DrawingBase,
+        from: Vec2,
+        to: Vec2,
+        thickness: f32,
+    },
+    Text {
+        base: DrawingBase,
+        text: String,
+        position: Vec2,
+        size: f32,
+        center: bool,
+        outline: bool,
+    },
+    Circle {
+        base: DrawingBase,
+        position: Vec2,
+        radius: f32,
+        num_sides: i32,
+        filled: bool,
+    },
+    Square {
+        base: DrawingBase,
+        position: Vec2,
+        size: Vec2,
+        filled: bool,
+    },
+    Quad {
+        base: DrawingBase,
+        a: Vec2,
+        b: Vec2,
+        c: Vec2,
+        d: Vec2,
+        filled: bool,
+    },
+    Triangle {
+        base: DrawingBase,
+        a: Vec2,
+        b: Vec2,
+        c: Vec2,
+        filled: bool,
+    },
+    Image {
+        base: DrawingBase,
+        position: Vec2,
+        size: Vec2,
+        data: Vec<u8>,
+    },
 }
 
 impl DrawingPrimitive {

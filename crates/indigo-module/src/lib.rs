@@ -73,7 +73,10 @@ pub fn initialize_module() {
         }
     });
 
-    LOG.log("Communication", "Listening on 127.0.0.1:6969 and 127.0.0.1:6970");
+    LOG.log(
+        "Communication",
+        "Listening on 127.0.0.1:6969 and 127.0.0.1:6970",
+    );
 }
 
 #[cfg(windows)]

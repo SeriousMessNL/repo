@@ -7,4 +7,7 @@ pub mod scan;
 
 pub use encryption::{VmValue0, VmValue1, VmValue2, VmValue3, VmValue4};
 pub use offsets::{ClientBuild, ClientOffsets, MAX_CAPABILITIES, rebase};
-pub use scan::{Pattern, ScanError, SignatureSpec, find_pattern, parse_ida_pattern, resolve_rip_relative, scan_signature_table};
+pub use scan::{
+    Pattern, ScanError, SignatureSpec, find_pattern, parse_ida_pattern, resolve_rip_relative,
+    scan_signature_table,
+};
