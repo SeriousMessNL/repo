@@ -60,8 +60,14 @@ pub fn initialize_module() {
         return;
     };
 
-    let _ = spawn_output_server(token, broadcaster().clone());
-    let _ = spawn_exec_server(token, |payload| {
+    if let Err(e) = spawn_output_server(token, broadcaster().clone()) {
+        LOG.log(
+            "Communication",
+            &format!("Failed to start ouput server: {e}"),
+        );
+        return;
+    }
+    if let Err(e) = spawn_exec_server(token, |payload| {
         if let Some(cmd) = payload.strip_prefix(CFG_PREFIX) {
             match cmd {
                 "raknet=1" => raknet::set_enabled(true),
@@ -71,7 +77,34 @@ pub fn initialize_module() {
         } else {
             enqueue_script(payload);
         }
-    });
+    })  {
+        LOG.log(
+            "Communication",
+            &format!(
+                "Failed to start execution server: {e}; \
+                output server is running, but initialization is incomplete"
+            ),
+        );
+        return;
+    }
+    LOG.log(
+        "Communication",
+        "Listening on 127.0.0.1:6969 and 127.0.0.1:6970"
+    );
+
+
+    // let _ = spawn_output_server(token, broadcaster().clone());
+    // let _ = spawn_exec_server(token, |payload| {
+    //     if let Some(cmd) = payload.strip_prefix(CFG_PREFIX) {
+    //         match cmd {
+    //             "raknet=1" => raknet::set_enabled(true),
+    //             "raknet=0" => raknet::set_enabled(false),
+    //             _ => {}
+    //         }
+    //     } else {
+    //         enqueue_script(payload);
+    //     }
+    // });
 
     LOG.log(
         "Communication",

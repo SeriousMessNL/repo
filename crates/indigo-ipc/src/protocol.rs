@@ -2,7 +2,6 @@
 //! line-oriented output stream (`127.0.0.1:6970`) with 32-byte hex token auth.
 
 use crate::settings::token_path;
-use serde_json::Value::String;
 use std::fs;
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -150,7 +149,7 @@ pub fn send_config(key: &str, enabled: bool) -> io::Result<()> {
 
 pub fn spawn_exec_server<F>(token: Token, on_message: F) -> io::Result<std::thread::JoinHandle<()>>
 where
-    F: Fn(std::string::String) + Send + Sync + 'static,
+    F: Fn(String) + Send + Sync + 'static,
 {
     let listener = TcpListener::bind((EXEC_HOST, EXEC_PORT))?;
     let handler = Arc::new(on_message);
@@ -187,7 +186,7 @@ where
                 eprintln!("[Exec Server] Failed to read payload: {e}");
                 continue;
             }
-            match std::string::String::from_utf8(buf) {
+            match String::from_utf8(buf) {
                 Ok(text) => {
                     handler(text);
                 }
