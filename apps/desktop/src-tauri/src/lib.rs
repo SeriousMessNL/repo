@@ -28,7 +28,8 @@ fn attach_roblox() -> Result<String, String> {
         return Ok("Already attached to Roblox".to_string());
     }
     let pid = find_roblox_pid().ok_or_else(|| "RobloxPlayerBeta.exe is not running".to_string())?;
-    let dll = find_module_dll().ok_or_else(|| "Module.dll / indigo_module.dll not found".to_string())?;
+    let dll =
+        find_module_dll().ok_or_else(|| "Module.dll / indigo_module.dll not found".to_string())?;
     inject_dll(pid, &dll).map_err(|e| e.to_string())?;
     Ok(format!("Attached to Roblox (PID {pid})"))
 }

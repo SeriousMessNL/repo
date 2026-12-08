@@ -52,13 +52,16 @@ pub struct LuauApi {
     pub lua_gettop: Option<unsafe extern "C" fn(*mut LuaState) -> c_int>,
     pub lua_settop: Option<unsafe extern "C" fn(*mut LuaState, c_int)>,
     pub lua_type: Option<unsafe extern "C" fn(*mut LuaState, c_int) -> c_int>,
-    pub lua_tolstring: Option<unsafe extern "C" fn(*mut LuaState, c_int, *mut usize) -> *const c_char>,
+    pub lua_tolstring:
+        Option<unsafe extern "C" fn(*mut LuaState, c_int, *mut usize) -> *const c_char>,
     pub lua_pushnumber: Option<unsafe extern "C" fn(*mut LuaState, c_double)>,
     pub lua_pushinteger: Option<unsafe extern "C" fn(*mut LuaState, c_longlong)>,
     pub lua_pushboolean: Option<unsafe extern "C" fn(*mut LuaState, c_int)>,
     pub lua_pushnil: Option<unsafe extern "C" fn(*mut LuaState)>,
-    pub lua_pushlstring: Option<unsafe extern "C" fn(*mut LuaState, *const c_char, usize) -> *const c_char>,
-    pub lua_pushcclosure: Option<unsafe extern "C" fn(*mut LuaState, LuaCFunction, *const c_char, c_int)>,
+    pub lua_pushlstring:
+        Option<unsafe extern "C" fn(*mut LuaState, *const c_char, usize) -> *const c_char>,
+    pub lua_pushcclosure:
+        Option<unsafe extern "C" fn(*mut LuaState, LuaCFunction, *const c_char, c_int)>,
     pub lua_touserdata: Option<unsafe extern "C" fn(*mut LuaState, c_int) -> *mut c_void>,
     pub lua_pcall: Option<unsafe extern "C" fn(*mut LuaState, c_int, c_int, c_int) -> c_int>,
 }

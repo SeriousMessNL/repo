@@ -29,12 +29,30 @@ pub fn is_blocked_roblox_method(method_name: &str) -> bool {
     static BLOCKED: OnceLock<HashSet<&'static str>> = OnceLock::new();
     let set = BLOCKED.get_or_init(|| {
         [
-            "Load", "OpenScreenshotsFolder", "OpenVideosFolder", "AddCoreScriptLocal",
-            "SaveScriptProfilingData", "GetRobuxBalance", "PerformPurchase", "PerformPurchaseV2",
-            "PromptPurchase", "ReportAbuse", "ReportAbuseV3", "TakeScreenshot", "ToggleRecording",
-            "OpenBrowserWindow", "OpenNativeOverlay", "ExecuteJavaScript", "OpenUrl",
-            "RequestInternal", "requestInternal", "RequestAsync", "GetAsync", "PostAsync",
-            "HttpRequestAsync", "Run",
+            "Load",
+            "OpenScreenshotsFolder",
+            "OpenVideosFolder",
+            "AddCoreScriptLocal",
+            "SaveScriptProfilingData",
+            "GetRobuxBalance",
+            "PerformPurchase",
+            "PerformPurchaseV2",
+            "PromptPurchase",
+            "ReportAbuse",
+            "ReportAbuseV3",
+            "TakeScreenshot",
+            "ToggleRecording",
+            "OpenBrowserWindow",
+            "OpenNativeOverlay",
+            "ExecuteJavaScript",
+            "OpenUrl",
+            "RequestInternal",
+            "requestInternal",
+            "RequestAsync",
+            "GetAsync",
+            "PostAsync",
+            "HttpRequestAsync",
+            "Run",
         ]
         .into_iter()
         .collect()

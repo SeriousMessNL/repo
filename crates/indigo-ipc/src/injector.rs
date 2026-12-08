@@ -41,7 +41,14 @@ pub fn find_module_dll() -> Option<PathBuf> {
     if let Ok(cwd) = std::env::current_dir() {
         candidates.push(cwd.join("target").join("release").join("indigo_module.dll"));
         candidates.push(cwd.join("target").join("debug").join("indigo_module.dll"));
-        candidates.push(cwd.join("apps").join("module").join("Module").join("x64").join("Release").join("Module.dll"));
+        candidates.push(
+            cwd.join("apps")
+                .join("module")
+                .join("Module")
+                .join("x64")
+                .join("Release")
+                .join("Module.dll"),
+        );
         candidates.push(cwd.join("Module.dll"));
     }
     candidates.into_iter().find(|p| p.is_file())

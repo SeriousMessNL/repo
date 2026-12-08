@@ -11,7 +11,9 @@ pub struct LogFile {
 
 impl LogFile {
     pub const fn new() -> Self {
-        Self { file: Mutex::new(None) }
+        Self {
+            file: Mutex::new(None),
+        }
     }
 
     pub fn init(&self, path: PathBuf) {
