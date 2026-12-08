@@ -31,6 +31,7 @@ pub fn main_module_base() -> usize {
     *BASE.get_or_init(|| unsafe { GetModuleHandleA(core::ptr::null()) })
 }
 
+
 #[cfg(not(windows))]
 pub fn main_module_base() -> usize {
     0
