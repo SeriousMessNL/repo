@@ -1660,6 +1660,8 @@ version = "0.1.0"
 dependencies = [
  "indigo-ipc",
  "indigo-offsets",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

@@ -6,3 +6,7 @@ edition = "2024"
 [dependencies]
 indigo-ipc = { path = "../indigo-ipc" }
 indigo-offsets = { path = "../indigo-offsets" }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
