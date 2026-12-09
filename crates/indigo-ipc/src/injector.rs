@@ -28,7 +28,69 @@ impl fmt::Display for InjectorError {
     }
 }
 
-impl std::error::Error for InjectorError {}
+impl Error for InjectorError {}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ArtifactSource {
+    Packaged,
+    DevelopmentDebug,
+    DevelopmentRelease
+}
+#[derive(Debug)]
+pub struct BuildArtifact {
+    pub path: PathBuf,
+    pub source: ArtifactSource,
+}
+
+#[derive(Debug)]
+pub enum DiscoveryError {
+    NotFound {
+        searched: Vec<PathBuf>,
+    },
+    ResolutionFailed {
+        path: PathBuf,
+        source: std::io::Error,
+    },
+    MissingConfiguration {
+        field: &'static str,
+    },
+    Io(std::io::Error),
+}
+
+impl fmt::Display for DiscoveryError {
+    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+        match self {
+            DiscoveryError::MissingConfiguration { field } => {
+                write!(f, "Missing config field: {}", field)
+            }
+            DiscoveryError::ResolutionFailed { path, source } => {
+                write!(f, "Resolution failed {}, {}", path.display(), source)
+            }
+            DiscoveryError::Io(error) => {
+                write!(f, "Ran into an error: {}", error)
+            }
+            DiscoveryError::NotFound { searched } => {
+                writeln!(f, "Artifact not found. Searched locations:")?;
+                for s in searched {
+                    writeln!(f, " - {}", s.display())?;
+                }
+                Ok(())
+            }
+        }
+    }
+}
+
+impl Error for DiscoveryError {
+    fn source(&self) -> Option<&(dyn Error + 'static)> {
+        match self {
+            DiscoveryError::Io(error) => Some(error),
+            DiscoveryError::ResolutionFailed { source, .. } => {
+                Some(source)
+            }
+            _ => None,
+        }
+    }
+}
 
 pub fn find_module_dll() -> Option<PathBuf> {
     let mut candidates = Vec::new();
